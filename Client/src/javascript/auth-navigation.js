@@ -1,6 +1,6 @@
 import { auth } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { getUserProfile, isProfileComplete } from "./auth-profile.js";
+import { getUserProfile, isAccountVerified, isProfileComplete } from "./auth-profile.js";
 import { showToast } from "./site.js";
 
 export function initializeAuthNavigation() {
@@ -20,7 +20,7 @@ export function initializeAuthNavigation() {
 
         try {
             const profile = await getUserProfile(user);
-            if (!user.emailVerified || !isProfileComplete(profile)) {
+            if (!isAccountVerified(user) || !isProfileComplete(profile)) {
                 const next = window.location.pathname.endsWith("/order.html") ? "?next=order" : "";
                 window.location.replace(`./account.html${next}`);
             }

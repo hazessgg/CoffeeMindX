@@ -22,6 +22,14 @@ service cloud.firestore {
         && get(profilePath).data.address.size() <= 300;
     }
 
+    function hasVerifiedIdentity() {
+      return request.auth != null
+        && (
+          request.auth.token.email_verified == true
+          || request.auth.token.firebase.sign_in_provider == 'google.com'
+        );
+    }
+
     function validProductImage(imageUrl) {
       return imageUrl is string
         && (
@@ -138,7 +146,7 @@ service cloud.firestore {
           'updatedAt'
         ])
         && order.userId == request.auth.uid
-        && request.auth.token.email_verified == true
+        && hasVerifiedIdentity()
         && hasCompleteUserProfile(request.auth.uid)
         && order.customerName is string
         && order.customerName.size() >= 2

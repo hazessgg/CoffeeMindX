@@ -182,11 +182,13 @@ onAuthStateChanged(auth, async user => {
         try {
             await reload(user);
             user = auth.currentUser;
-            await user.getIdToken(true);
+            const token = await user.getIdTokenResult(true);
             const profile = await getUserProfile(user);
-            if (!user.emailVerified || !isProfileComplete(profile)) {
-                document.getElementById("checkoutAccountMessage").textContent = !user.emailVerified
-                    ? "Xác minh email và hoàn thiện hồ sơ trước khi đặt hàng."
+            const hasVerifiedIdentity = user.emailVerified
+                || token.claims.firebase?.sign_in_provider === "google.com";
+            if (!hasVerifiedIdentity || !isProfileComplete(profile)) {
+                document.getElementById("checkoutAccountMessage").textContent = !hasVerifiedIdentity
+                    ? "Xác minh email hoặc đăng nhập bằng Google và hoàn thiện hồ sơ trước khi đặt hàng."
                     : "Hãy bổ sung họ tên, số điện thoại, ngày sinh và địa chỉ trước khi đặt hàng.";
                 checkoutAccountNotice.hidden = false;
                 return;

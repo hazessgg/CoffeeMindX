@@ -6,15 +6,31 @@ import {
     GoogleAuthProvider,
     signInWithPopup
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { ensureUserProfile } from "./auth-profile.js";
+import { ensureUserProfile, isAccountVerified, isProfileComplete } from "./auth-profile.js";
 import { initializeSite } from "./site.js";
 
 const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
 const submitButton = document.getElementById("registerBtn");
 const googleButton = document.getElementById("google-login");
+const requestedDestination = new URLSearchParams(window.location.search).get("next");
+const loginLink = document.querySelector(".auth-switch a");
 
 initializeSite();
+
+if (loginLink && ["order", "google"].includes(requestedDestination)) {
+    loginLink.href = `./login.html?next=${requestedDestination}`;
+}
+
+function accountSetupUrl(verificationFailed = false) {
+    const params = new URLSearchParams();
+    if (verificationFailed) params.set("verification", "send-failed");
+    if (["order", "google"].includes(requestedDestination)) {
+        params.set("next", requestedDestination);
+    }
+    const query = params.toString();
+    return `./account.html${query ? `?${query}` : ""}`;
+}
 
 function setMessage(text, type = "error") {
     message.textContent = text;
@@ -85,9 +101,7 @@ form.addEventListener("submit", async event => {
         }
         setMessage("Tạo tài khoản thành công. Đang mở trang hoàn thiện hồ sơ…", "success");
         window.setTimeout(() => {
-            window.location.assign(verificationFailed
-                ? "./account.html?verification=send-failed"
-                : "./account.html");
+            window.location.assign(accountSetupUrl(verificationFailed));
         }, 500);
     } catch (error) {
         console.error("Email registration failed:", error);
@@ -106,9 +120,21 @@ googleButton.addEventListener("click", async () => {
 
     try {
         const result = await signInWithPopup(auth, new GoogleAuthProvider());
-        await ensureUserProfile(result.user);
+        const profile = await ensureUserProfile(result.user);
+        const destinations = {
+            order: "./order.html",
+            google: "./Google.html"
+        };
+        if (
+            destinations[requestedDestination]
+            && isAccountVerified(result.user)
+            && isProfileComplete(profile)
+        ) {
+            window.location.assign(destinations[requestedDestination]);
+            return;
+        }
         setMessage("Đang mở trang hoàn thiện hồ sơ…", "success");
-        window.location.assign("./account.html");
+        window.location.assign(accountSetupUrl());
     } catch (error) {
         console.error("Google registration failed:", error);
         setMessage(errorMessage(error));

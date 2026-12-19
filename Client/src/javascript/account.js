@@ -15,7 +15,7 @@ import {
     serverTimestamp,
     updateDoc
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-import { ensureUserProfile, isProfileComplete } from "./auth-profile.js";
+import { ensureUserProfile, isAccountVerified, isProfileComplete } from "./auth-profile.js";
 import { initializeSite } from "./site.js";
 
 initializeSite();
@@ -79,7 +79,7 @@ function hasPasswordProvider(user) {
 }
 
 function updateVerificationState(user) {
-    const requiresVerification = Boolean(user.email && !user.emailVerified);
+    const requiresVerification = Boolean(user.email && !isAccountVerified(user));
     verificationCard.hidden = !requiresVerification;
     if (requiresVerification && new URLSearchParams(location.search).get("verification") === "send-failed") {
         showMessage("Tài khoản đã tạo nhưng email xác minh chưa gửi được. Hãy thử gửi lại.", "error");
@@ -112,8 +112,12 @@ function nextDestination() {
     return "./index.html";
 }
 
+function hasPendingDestination() {
+    return ["order", "google"].includes(new URLSearchParams(location.search).get("next"));
+}
+
 function continueAfterAccountSetup() {
-    if (!signedInUser?.emailVerified) return;
+    if (!isAccountVerified(signedInUser)) return;
     window.location.assign(nextDestination());
 }
 
@@ -139,6 +143,9 @@ async function loadAccount(user) {
 
     updateVerificationState(user);
     renderPasswordForm(user);
+    if (isAccountVerified(user) && !profileWasIncomplete && hasPendingDestination()) {
+        continueAfterAccountSetup();
+    }
 }
 
 function authErrorMessage(error) {
@@ -205,7 +212,7 @@ profileForm.addEventListener("submit", async event => {
         name.textContent = profile.fullname;
         renderAvatar(signedInUser);
         showMessage("Đã lưu thông tin cá nhân.", "success");
-        if (profileWasIncomplete && signedInUser.emailVerified) {
+        if ((profileWasIncomplete || hasPendingDestination()) && isAccountVerified(signedInUser)) {
             continueAfterAccountSetup();
         }
         profileWasIncomplete = false;
@@ -240,7 +247,7 @@ checkVerificationButton.addEventListener("click", async () => {
         await reload(signedInUser);
         signedInUser = auth.currentUser;
         await signedInUser.getIdToken(true);
-        if (!signedInUser.emailVerified) {
+        if (!isAccountVerified(signedInUser)) {
             showMessage("Email chưa được xác minh. Hãy mở liên kết trong email rồi thử lại.", "error");
             return;
         }

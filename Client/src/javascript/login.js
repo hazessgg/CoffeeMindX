@@ -8,7 +8,7 @@ import {
     GoogleAuthProvider,
     signInWithPopup
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { ensureUserProfile, isProfileComplete } from "./auth-profile.js";
+import { ensureUserProfile, isAccountVerified, isProfileComplete } from "./auth-profile.js";
 import { initializeSite } from "./site.js";
 
 const form = document.getElementById("loginForm");
@@ -16,8 +16,14 @@ const message = document.getElementById("message");
 const loginButton = document.getElementById("loginBtn");
 const googleButton = document.getElementById("google-login");
 const emailInput = document.getElementById("email");
+const requestedDestination = new URLSearchParams(window.location.search).get("next");
+const registerLink = document.querySelector(".auth-switch a");
 
 initializeSite();
+
+if (registerLink && ["order", "google"].includes(requestedDestination)) {
+    registerLink.href = `./register.html?next=${requestedDestination}`;
+}
 
 function setMessage(text, type = "error") {
     message.textContent = text;
@@ -55,9 +61,9 @@ function errorMessage(error) {
 }
 
 async function continueAfterSignIn(user) {
-    const destination = new URLSearchParams(window.location.search).get("next");
+    const destination = requestedDestination;
     const profile = await ensureUserProfile(user);
-    if (!user.emailVerified || !isProfileComplete(profile)) {
+    if (!isAccountVerified(user) || !isProfileComplete(profile)) {
         const setupNext = destination === "order" || destination === "google"
             ? `?next=${destination}`
             : "";

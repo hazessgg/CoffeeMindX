@@ -36,7 +36,7 @@
                     <input id="profileFullname" name="fullname" type="text" autocomplete="name" minlength="2" maxlength="80" required>
                 </label>
                 <label>Số điện thoại
-                    <input id="profilePhone" name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" pattern="[0-9+().\-\s]{8,20}" required>
+                    <input id="profilePhone" name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" pattern="(?:[0-9+.]|\(|\)|\s|-){8,20}" required>
                 </label>
                 <label>Ngày sinh
                     <input id="profileBirthDate" name="birthDate" type="date" autocomplete="bday" required>

@@ -7,7 +7,7 @@ import {
     signOut,
     unlink
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { ensureUserProfile, isProfileComplete } from "./auth-profile.js";
+import { ensureUserProfile, isAccountVerified, isProfileComplete } from "./auth-profile.js";
 import { initializeSite } from "./site.js";
 
 initializeSite();
@@ -49,7 +49,11 @@ function renderUser(user) {
     document.getElementById("info-name").textContent = displayName;
     document.getElementById("info-email").textContent = user.email || "Chưa có email";
     document.getElementById("login-method").textContent = providerNames(user);
-    document.getElementById("account-status").textContent = user.emailVerified ? "Email đã xác minh" : "Tài khoản đang hoạt động";
+    document.getElementById("account-status").textContent = user.emailVerified
+        ? "Email đã xác minh"
+        : isAccountVerified(user)
+            ? "Đã xác thực bằng Google"
+            : "Email chưa xác minh";
 
     const creationTime = user.metadata.creationTime;
     document.getElementById("created-at").textContent = creationTime
@@ -100,7 +104,7 @@ onAuthStateChanged(auth, user => {
         return;
     }
     ensureUserProfile(user).then(profile => {
-        if (!user.emailVerified || !isProfileComplete(profile)) {
+        if (!isAccountVerified(user) || !isProfileComplete(profile)) {
             window.location.replace("./account.html?next=google");
             return;
         }
@@ -124,7 +128,7 @@ linkButton.addEventListener("click", async () => {
         const result = await linkWithPopup(user, new GoogleAuthProvider());
         await reload(result.user);
         const profile = await ensureUserProfile(result.user);
-        if (!result.user.emailVerified || !isProfileComplete(profile)) {
+        if (!isAccountVerified(result.user) || !isProfileComplete(profile)) {
             window.location.assign("./account.html?next=google");
             return;
         }
