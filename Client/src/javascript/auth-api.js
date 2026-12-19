@@ -75,7 +75,8 @@ export async function authRequest(path, { method = "GET", body } = {}) {
 }
 
 export async function createServerSession(user, remember = true) {
-    const idToken = await user.getIdToken();
+    const idToken = await user.getIdToken(true);
+
     return authRequest("/session", {
         method: "POST",
         body: { idToken, remember }
