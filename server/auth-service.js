@@ -518,12 +518,21 @@ function createAuthService({ auth, db, mailer, config, clock = Date.now }) {
             throw new AuthError(401, "invalid_identity_token", "Sign in again to continue.");
         }
 
-        let decoded;
-        try {
-            decoded = await auth.verifyIdToken(idToken, true);
-        } catch {
-            throw new AuthError(401, "invalid_identity_token", "Sign in again to continue.");
-        }
+let decoded;
+try {
+    decoded = await auth.verifyIdToken(idToken, true);
+} catch (error) {
+    console.error("Firebase ID token verification failed:", {
+        code: error.code,
+        message: error.message
+    });
+
+    throw new AuthError(
+        401,
+        "invalid_identity_token",
+        "Sign in again to continue."
+    );
+}
 
         const user = await auth.getUser(decoded.uid);
         if (!user.email) {
