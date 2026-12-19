@@ -20,7 +20,10 @@ function envBoolean(value, fallback = false) {
 
 function createConfig(environment = process.env) {
     const nodeEnvironment = environment.NODE_ENV || "development";
-    const publicOrigin = environment.PUBLIC_ORIGIN || "http://localhost:5500";
+    const publicOrigin = environment.PUBLIC_ORIGIN
+        || environment.URL
+        || environment.DEPLOY_PRIME_URL
+        || "http://localhost:5500";
     let parsedOrigin;
     try {
         parsedOrigin = new URL(publicOrigin);
@@ -50,7 +53,7 @@ function createConfig(environment = process.env) {
         cookieSecure,
         trustProxy: /^\d+$/.test(environment.TRUST_PROXY || "")
             ? Number(environment.TRUST_PROXY)
-            : environment.TRUST_PROXY || false,
+            : environment.TRUST_PROXY || (environment.NETLIFY === "true" ? 1 : false),
         adminUid: environment.ADMIN_UID || OWNER_UID
     };
 }
@@ -352,6 +355,8 @@ if (require.main === module && process.exitCode !== 1) {
 }
 
 module.exports = {
+    app,
+    config,
     createApplication,
     createConfig,
     createMailer

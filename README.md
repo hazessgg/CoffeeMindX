@@ -6,7 +6,7 @@ The website is served by an Express backend. Firebase Authentication remains the
 
 ### Configure local development
 
-Requirements: Node.js 22 or newer and access to the CoffeeMindX Firebase project.
+Requirements: Node.js 24.12 or newer and access to the CoffeeMindX Firebase project.
 
 1. Install the dependencies and create a private environment file:
 
@@ -39,7 +39,26 @@ Requirements: Node.js 22 or newer and access to the CoffeeMindX Firebase project
 
 Set `ADMIN_UID` to the existing store owner's Firebase UID to enable server-side access to `admin.html` and `admin_order.html`. If unset, the current owner UID in the admin application is used.
 
-### Account security behavior
+#
+## Deploy to Netlify
+
+This repository includes a Netlify Function adapter for the existing Express API. Do **not** deploy only the `Client` folder without the function: the browser calls `/api/auth/*`, and those routes must reach the Express authentication router.
+
+1. Import this repository into Netlify. The checked-in `netlify.toml` sets the publish directory to `Client`, the function directory to `netlify/functions`, and rewrites `/api/*` to the API function. Use Node.js 24.12 or newer (the lockfile's Firebase SDK dependencies require a current Node runtime).
+2. In **Site configuration → Environment variables**, add these server-only values:
+   - `FIREBASE_PROJECT_ID` = `coffemindx-8d7cb`
+   - `FIREBASE_SERVICE_ACCOUNT_JSON` = the complete Firebase Admin service-account JSON, stored as one environment-variable value. Create it in Firebase Console → Project settings → Service accounts. Never put this JSON in `Client`, commit it, or expose it to browser code.
+   - `PUBLIC_ORIGIN` = `https://mindxcoffe.netlify.app` (or the exact primary custom-domain origin if the site is accessed through that domain).
+   - `SESSION_COOKIE_SECURE` = `true`
+   - `TRUST_PROXY` = `1`
+   - `ADMIN_UID` = the Firebase UID that is allowed to administer the store.
+3. For registration OTP and password-reset email, also configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, and `OTP_PEPPER`. Generate `OTP_PEPPER` with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. These are required for email features; Google session creation only needs Firebase Admin configuration.
+4. In Firebase Console → Authentication → Settings → Authorized domains, add `mindxcoffe.netlify.app` and any custom domain used by the site. Enable the Google and Email/Password providers.
+5. Trigger a fresh Netlify deploy after saving the variables. Then open `https://mindxcoffe.netlify.app/api/health`. It should return JSON. `configured.firebase` must be `true`; `configured.email` and `configured.otpSecret` become `true` after the optional mail settings are complete.
+
+Netlify environment variables are available to Functions at runtime. Changing them requires a new deploy. The service-account JSON must belong to the same Firebase project as the frontend configuration.
+
+## Account security behavior
 
 - Registration is limited by server rate limits, accepts Gmail addresses, creates the user in Firebase Authentication, then sends a random six-digit OTP through SMTP. The OTP expires after five minutes, is stored only as an HMAC hash, allows at most five guesses, and has resend cooldown/daily limits.
 - Google sign-in uses Firebase's official OAuth flow. The backend verifies the resulting signed Firebase ID token with Firebase Admin and checks the verified email on the Firebase user record. A Google account without a verified Gmail is asked to verify a Gmail address by OTP.

@@ -4,6 +4,17 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const { createApplication, createConfig } = require("../server");
 
+test("Netlify environment defaults to HTTPS origin and trusted proxy", () => {
+    const config = createConfig({
+        NODE_ENV: "production",
+        NETLIFY: "true",
+        URL: "https://mindxcoffe.netlify.app"
+    });
+    assert.equal(config.publicOrigin, "https://mindxcoffe.netlify.app");
+    assert.equal(config.cookieSecure, true);
+    assert.equal(config.trustProxy, 1);
+});
+
 test("private HTML routes require a verified server session", async t => {
     const config = createConfig({
         NODE_ENV: "test",

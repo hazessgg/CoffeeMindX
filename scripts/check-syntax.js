@@ -8,6 +8,8 @@ const root = path.resolve(__dirname, "..");
 const roots = [
     path.join(root, "server.js"),
     path.join(root, "server"),
+    path.join(root, "netlify", "functions"),
+    path.join(root, "netlify", "functions"),
     path.join(root, "Client", "src", "javascript"),
     path.join(root, "test")
 ];
