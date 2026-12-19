@@ -1,0 +1,198 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
+@import url("./brand.css");
+
+:root {
+    color-scheme: light;
+    --espresso: #2b1d16;
+    --espresso-soft: #3c2a20;
+    --coffee: #593b2d;
+    --caramel: #b68a56;
+    --cream: #f5f0e8;
+    --cream-deep: #e8dfd3;
+    --paper: #faf8f4;
+    --ink: #171412;
+    --muted: #766e65;
+    --line: rgba(43, 29, 22, .13);
+    --green: #376a46;
+    --red: #a33e32;
+    --amber: #926324;
+    --shadow: 0 18px 48px rgba(23, 20, 18, .09);
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "Inter", "Be Vietnam Pro", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+}
+
+body {
+    font-family: var(--sans);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: rgba(182, 138, 86, .28);
+    color: var(--espresso);
+}
+
+.logo,
+.button,
+.text-link,
+.cart-link,
+.nav-links a,
+.footer-links a,
+.account-header a,
+.primary-btn,
+.secondary-btn,
+.logout-btn {
+    transition: color .22s ease, background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+.button:hover,
+.auth-submit:hover:not(:disabled),
+.primary-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.site-header--landing {
+    position: fixed;
+    inset: 0 0 auto;
+    background: transparent;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+}
+
+.site-header--landing.is-scrolled {
+    border-bottom-color: var(--line);
+    background: rgba(250, 248, 244, .94);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 26px rgba(23, 20, 18, .06);
+}
+
+.site-header--landing.is-scrolled .nav-links a,
+.site-header--landing.is-scrolled .nav-actions .text-link,
+.site-header--landing.is-scrolled .cart-link,
+.site-header--landing.is-scrolled .brand-wordmark {
+    color: var(--espresso);
+    text-shadow: none;
+}
+
+.site-header--landing.is-scrolled .menu-toggle {
+    border-color: var(--line);
+}
+
+.site-header--landing.is-scrolled .menu-toggle span {
+    background: var(--espresso);
+}
+
+.site-header--landing:not(.is-scrolled) .nav-links a,
+.site-header--landing:not(.is-scrolled) .nav-actions .text-link,
+.site-header--landing:not(.is-scrolled) .cart-link {
+    color: var(--paper);
+    text-shadow: 0 1px 9px rgba(0, 0, 0, .35);
+}
+
+.site-header--landing:not(.is-scrolled) .brand-wordmark {
+    color: var(--paper);
+    text-shadow: 0 1px 9px rgba(0, 0, 0, .35);
+}
+
+.site-header--landing:not(.is-scrolled) .menu-toggle {
+    border-color: rgba(250, 248, 244, .55);
+}
+
+.site-header--landing:not(.is-scrolled) .menu-toggle span {
+    background: var(--paper);
+}
+
+.page-intro {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--espresso);
+    color: var(--paper);
+}
+
+.page-intro::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(23, 20, 18, .86), rgba(23, 20, 18, .52)),
+        url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85") center 48% / cover;
+    content: "";
+}
+
+.page-intro > * {
+    position: relative;
+}
+
+.page-intro h1,
+.page-intro h1 em {
+    color: var(--paper);
+}
+
+.page-intro .eyebrow {
+    color: #d3b186;
+}
+
+.page-intro > p:last-child {
+    color: rgba(250, 248, 244, .78);
+}
+
+.catalog-toolbar {
+    border-radius: 2px;
+    background: var(--paper);
+    box-shadow: 0 12px 35px rgba(23, 20, 18, .045);
+}
+
+.product-card {
+    border-radius: 2px;
+    box-shadow: 0 5px 20px rgba(23, 20, 18, .045);
+}
+
+.cart-items-panel,
+.cart-summary,
+.checkout-panel {
+    border-radius: 3px;
+    box-shadow: 0 14px 40px rgba(23, 20, 18, .055);
+}
+
+.reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal-ready .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 860px) {
+    .site-header--landing:not(.is-scrolled) .nav-links a {
+        color: var(--espresso);
+        text-shadow: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal-ready .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

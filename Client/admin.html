@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e8">
+    <meta name="description" content="Bảng điều khiển quản trị CoffeMindX.">
+    <title>Quản trị | CoffeMindX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./src/css/admin.css">
+    <link rel="stylesheet" href="./src/css/premium.css">
+</head>
+<body class="admin-page">
+    <div class="admin-gate" id="adminGate" role="status" aria-live="polite">
+        <div class="gate-mark" aria-hidden="true"><span class="brand-mark"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></div>
+        <p class="admin-eyebrow">COFFEMINDX · QUẢN TRỊ</p>
+        <h1 id="gateTitle">Đang xác minh quyền truy cập…</h1>
+        <p id="gateMessage">Đang kiểm tra phiên đăng nhập và quyền quản trị.</p>
+        <a class="admin-button admin-button-primary" id="gateLogin" href="./login.html?next=admin" hidden>Đăng nhập</a>
+        <button class="admin-button admin-button-quiet" id="gateLogout" type="button" hidden>Đăng xuất tài khoản này</button>
+        <a class="admin-text-link" href="./index.html">Quay về cửa hàng</a>
+    </div>
+
+    <div class="admin-app" id="adminApp" hidden>
+        <aside class="admin-sidebar" id="adminSidebar">
+            <a class="admin-brand" href="./index.html"><span class="admin-brand-lockup"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></span><small>ADMIN STUDIO</small></a>
+            <p class="sidebar-label">WORKSPACE</p>
+            <nav class="sidebar-nav" aria-label="Điều hướng quản trị">
+                <a class="sidebar-link active" href="#overview" data-section="overview"><span aria-hidden="true">◫</span>Tổng quan</a>
+                <a class="sidebar-link" href="#orders" data-section="orders"><span aria-hidden="true">▤</span>Đơn hàng <span class="nav-counter" id="pendingOrderCount">0</span></a>
+                <a class="sidebar-link" href="#products" data-section="products"><span aria-hidden="true">◈</span>Sản phẩm</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="admin-user-chip"><span class="admin-user-avatar" id="adminInitials">A</span><span><strong id="adminEmail">Admin</strong><small>Quản trị viên</small></span></div>
+                <a class="sidebar-link" href="./index.html"><span aria-hidden="true">↗</span>Xem cửa hàng</a>
+                <button class="sidebar-link sidebar-logout" id="adminLogout" type="button"><span aria-hidden="true">⇥</span>Đăng xuất</button>
+            </div>
+        </aside>
+        <button class="sidebar-scrim" id="sidebarScrim" type="button" aria-label="Đóng menu"></button>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Mở menu quản trị" aria-expanded="false"><span></span><span></span><span></span></button>
+                <div class="topbar-title"><span>WORKSPACE</span><strong>Cửa hàng của bạn</strong></div>
+                <div class="topbar-right"><span class="live-indicator"><i></i> Đồng bộ trực tiếp</span><span class="topbar-avatar" id="topbarInitials">A</span></div>
+            </header>
+
+            <div class="admin-content">
+                <section class="admin-section" id="overview">
+                    <div class="welcome-row">
+                        <div><p class="admin-eyebrow">THỨC UỐNG TỬ TẾ, VẬN HÀNH CHỈN CHU</p><h1>Chào bạn, <em>quản lý.</em></h1><p class="welcome-subtitle">Đây là những gì đang diễn ra tại CoffeMindX.</p></div>
+                        <button class="admin-button admin-button-primary" type="button" data-open-product><span aria-hidden="true">＋</span> Thêm sản phẩm</button>
+                    </div>
+                    <div class="metric-grid" id="metricGrid" aria-busy="true">
+                        <article class="metric-card"><span class="metric-icon">₫</span><span class="metric-label">DOANH THU ĐÃ ĐỐI SOÁT</span><strong id="revenueMetric">—</strong><small id="revenueNote">Chỉ tính đơn đã xác nhận thanh toán</small></article>
+                        <article class="metric-card"><span class="metric-icon">▤</span><span class="metric-label">TỔNG ĐƠN HÀNG</span><strong id="ordersMetric">—</strong><small>Tất cả trạng thái</small></article>
+                        <article class="metric-card"><span class="metric-icon">◈</span><span class="metric-label">SẢN PHẨM ĐANG BÁN</span><strong id="productsMetric">—</strong><small id="draftProductsNote">Đã xuất bản</small></article>
+                        <article class="metric-card"><span class="metric-icon">♙</span><span class="metric-label">KHÁCH ĐẶT ĐƠN</span><strong id="customersMetric">—</strong><small>Khách hàng có đơn</small></article>
+                        <article class="metric-card"><span class="metric-icon">◷</span><span class="metric-label">CHƯA GIAO</span><strong id="undeliveredMetric">—</strong><small id="awaitingOrdersNote">Đang chờ xử lý</small></article>
+                    </div>
+                    <div class="overview-grid">
+                        <article class="dashboard-panel chart-panel">
+                            <div class="panel-heading"><div><p class="admin-eyebrow">HIỆU SUẤT</p><h2 id="revenueChartTitle">Doanh thu 7 ngày</h2></div><div class="chart-controls"><label><span class="visually-hidden">Khoảng thời gian biểu đồ</span><select id="revenueRange"><option value="7">7 ngày</option><option value="30">30 ngày</option><option value="12">12 tháng</option></select></label><span class="panel-legend"><i></i> Đã đối soát</span></div></div>
+                            <div class="revenue-chart" id="revenueChart" role="img" aria-label="Biểu đồ doanh thu 7 ngày"></div>
+                            <p class="chart-footnote">Doanh thu gồm đơn có trạng thái thanh toán “Đã nhận tiền”, không bao gồm đơn chờ thanh toán.</p>
+                        </article>
+                        <article class="dashboard-panel best-panel">
+                            <div class="panel-heading"><div><p class="admin-eyebrow">ĐƯỢC YÊU THÍCH</p><h2>Món bán chạy</h2></div></div>
+                            <div id="topProducts" class="top-products"></div>
+                        </article>
+                    </div>
+                    <article class="dashboard-panel recent-panel">
+                        <div class="panel-heading"><div><p class="admin-eyebrow">MỚI NHẤT</p><h2>Đơn hàng gần đây</h2></div><a href="#orders" class="admin-text-link" data-navigate="orders">Tất cả đơn hàng <span aria-hidden="true">→</span></a></div>
+                        <div class="table-wrap">
+                            <table class="admin-table">
+                                <thead><tr><th>MÃ ĐƠN</th><th>KHÁCH HÀNG</th><th>NGÀY TẠO</th><th>TỔNG TIỀN</th><th>THANH TOÁN</th><th>GIAO HÀNG</th></tr></thead>
+                                <tbody id="recentOrders"><tr><td colspan="6" class="table-placeholder">Đang tải đơn hàng…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="admin-section section-spaced" id="orders">
+                    <div class="section-title-row"><div><p class="admin-eyebrow">ĐƠN HÀNG &amp; GIAO NHẬN</p><h2>Quản lý đơn hàng</h2><p>Theo dõi tiến độ giao và đối soát tiền đã nhận.</p></div></div>
+                    <div class="dashboard-panel orders-panel">
+                        <div class="orders-toolbar">
+                            <label class="admin-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Tìm đơn hàng</span><input id="orderSearch" type="search" placeholder="Tìm mã đơn, khách hàng, số điện thoại…"></label>
+                            <label class="admin-select"><span class="visually-hidden">Lọc theo giao hàng</span><select id="deliveryFilter"><option value="">Tất cả giao hàng</option><option value="pending">Chờ xác nhận</option><option value="preparing">Đang chuẩn bị</option><option value="ready">Sẵn sàng</option><option value="delivering">Đang giao</option><option value="delivered">Đã giao</option><option value="cancelled">Đã hủy</option></select></label>
+                            <label class="admin-select"><span class="visually-hidden">Lọc theo thanh toán</span><select id="paymentFilter"><option value="">Tất cả thanh toán</option><option value="unpaid">Chưa thanh toán</option><option value="paid">Đã nhận tiền</option><option value="refunded">Đã hoàn tiền</option></select></label>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="admin-table orders-table">
+                                <thead><tr><th>ĐƠN HÀNG</th><th>KHÁCH HÀNG</th><th>SẢN PHẨM</th><th>TỔNG TIỀN</th><th>THANH TOÁN</th><th>GIAO HÀNG</th><th></th></tr></thead>
+                                <tbody id="ordersTable"><tr><td colspan="7" class="table-placeholder">Đang tải đơn hàng…</td></tr></tbody>
+                            </table>
+                        </div>
+                        <div class="empty-admin-state" id="ordersEmpty" hidden><span>▤</span><strong>Chưa có đơn hàng</strong><p>Đơn mới từ khách hàng sẽ xuất hiện tại đây.</p></div>
+                        <p class="admin-inline-error" id="ordersError" role="alert" hidden></p>
+                    </div>
+                </section>
+
+                <section class="admin-section section-spaced" id="products">
+                    <div class="section-title-row"><div><p class="admin-eyebrow">MENU CỦA BẠN</p><h2>Quản lý sản phẩm</h2><p>Thêm cà phê, bạc xỉu và các món mới vào thực đơn.</p></div><button class="admin-button admin-button-primary" type="button" data-open-product><span aria-hidden="true">＋</span> Thêm sản phẩm</button></div>
+                    <div class="dashboard-panel products-panel">
+                        <div class="orders-toolbar">
+                            <label class="admin-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Tìm sản phẩm</span><input id="productSearch" type="search" placeholder="Tìm theo tên hoặc danh mục…"></label>
+                            <label class="admin-select"><span class="visually-hidden">Lọc trạng thái sản phẩm</span><select id="productStatusFilter"><option value="">Tất cả trạng thái</option><option value="published">Đang bán</option><option value="draft">Bản nháp</option></select></label>
+                        </div>
+                        <div class="product-admin-grid" id="adminProducts" aria-live="polite" aria-busy="true"></div>
+                        <div class="empty-admin-state" id="productsEmpty" hidden><span>◈</span><strong>Chưa có sản phẩm</strong><p>Thêm món đầu tiên để bắt đầu xây dựng thực đơn.</p></div>
+                        <p class="admin-inline-error" id="productsError" role="alert" hidden></p>
+                    </div>
+                </section>
+                <footer class="admin-footer"><span>© 2026 CoffeMindX Admin</span><span>Thanh toán chỉ được đánh dấu sau khi đối soát ngoài hệ thống.</span></footer>
+            </div>
+        </main>
+    </div>
+
+    <dialog class="admin-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+        <form id="productForm" class="dialog-form">
+            <div class="dialog-heading"><div><p class="admin-eyebrow">MENU COFFEMINDX</p><h2 id="productDialogTitle">Thêm sản phẩm</h2></div><button class="dialog-close" type="button" data-close-dialog="productDialog" aria-label="Đóng">×</button></div>
+            <input id="productId" type="hidden">
+            <label class="form-field"><span>Tên mặt hàng</span><input id="productName" maxlength="120" placeholder="Ví dụ: Bạc xỉu đá" required></label>
+            <div class="form-row">
+                <label class="form-field"><span>Danh mục</span><input id="productCategory" maxlength="60" placeholder="Cà phê" required></label>
+                <label class="form-field"><span>Giá bán (₫)</span><input id="productPrice" type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="35000" required></label>
+            </div>
+            <label class="form-field"><span>Mô tả</span><textarea id="productDescription" rows="3" maxlength="1000" placeholder="Mô tả ngắn về hương vị…"></textarea></label>
+            <div class="form-row image-status-row">
+                <label class="form-field"><span>Ảnh sản phẩm <small>JPG, PNG hoặc WebP · tối đa 5 MB · tự nén và lưu trong Firestore</small></span><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                <label class="form-field"><span>Trạng thái</span><select id="productStatus"><option value="published">Đang bán</option><option value="draft">Bản nháp</option></select></label>
+            </div>
+            <div class="image-preview" id="productImagePreview" hidden><img id="productPreviewImage" alt="Ảnh xem trước"><span id="productPreviewLabel"></span></div>
+            <p class="dialog-message" id="productFormMessage" role="alert" hidden></p>
+            <div class="dialog-actions"><button class="admin-button admin-button-quiet" type="button" data-close-dialog="productDialog">Hủy</button><button class="admin-button admin-button-primary" id="saveProductButton" type="submit">Lưu sản phẩm</button></div>
+        </form>
+    </dialog>
+
+    <dialog class="admin-dialog order-dialog" id="orderDialog" aria-labelledby="orderDialogTitle">
+        <div class="dialog-form">
+            <div class="dialog-heading"><div><p class="admin-eyebrow">CHI TIẾT ĐƠN</p><h2 id="orderDialogTitle">Đơn hàng</h2></div><button class="dialog-close" type="button" data-close-dialog="orderDialog" aria-label="Đóng">×</button></div>
+            <div id="orderDetailContent"></div>
+            <div class="dialog-message" id="orderActionMessage" role="alert" hidden></div>
+            <div class="dialog-actions dialog-actions-wrap" id="orderActions"></div>
+        </div>
+    </dialog>
+
+    <div class="admin-toast-region" id="adminToastRegion" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="./src/javascript/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+@import url("./auth.css");
+
+.register-shell .auth-panel { padding-top: 37px; padding-bottom: 30px; }
+.register-shell .auth-back { margin-bottom: 22px; }
+.register-shell .auth-form-wrap { max-width: 430px; }
+.register-shell .auth-subtitle { margin-bottom: 22px; }
+.register-shell .input-group { margin-bottom: 14px; }
+.register-shell .input-group input { height: 45px; }
+.register-shell .auth-submit { min-height: 48px; }
+.register-shell .auth-switch { margin-top: 17px; }
+.register-shell .auth-divider { margin: 17px 0; }
+.register-shell .google-btn { min-height: 45px; }

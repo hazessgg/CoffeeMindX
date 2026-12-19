@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e8">
+    <title>Tài khoản | CoffeMindX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./src/css/Google.css">
+    <link rel="stylesheet" href="./src/css/premium.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Điều hướng chính">
+            <a class="logo" href="./index.html" aria-label="CoffeMindX — Trang chủ"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+            <div class="nav-links" id="navLinks"><a href="./index.html">Trang chủ</a><a href="./index.html#about">Giới thiệu</a><a href="./menu.html">Sản phẩm</a><a href="./news.html">Tin tức</a><a href="./Google.html">Bảo mật</a><a href="./index.html#contact">Liên hệ</a></div>
+            <div class="nav-actions"><a class="cart-link" href="./order.html">Giỏ hàng <span class="cart-count" data-cart-count>0</span></a><a class="button button-dark button-small nav-order" href="./menu.html">Khám phá ngay <span aria-hidden="true">↗</span></a></div>
+        </nav>
+    </header>
+    <main class="account-main" id="main">
+        <section class="account-card account-profile-card" aria-labelledby="accountName">
+            <div class="account-page-avatar" id="accountAvatar" aria-hidden="true"><span class="account-avatar-fallback">C</span></div>
+            <p class="account-eyebrow">TÀI KHOẢN CỦA BẠN</p>
+            <h1 id="accountName">Đang tải tài khoản…</h1>
+            <p class="account-email" id="accountEmail"></p>
+            <a class="button button-outline" href="./Google.html">Quản lý phương thức đăng nhập</a>
+        </section>
+        <section class="account-card account-edit-card" aria-labelledby="profileFormTitle">
+            <div class="card-heading"><div><span class="section-label">HỒ SƠ CÁ NHÂN</span><h2 id="profileFormTitle">Hoàn thiện thông tin</h2></div></div>
+            <p class="account-form-intro">Vui lòng cung cấp thông tin để sử dụng đầy đủ các chức năng tài khoản. Bạn có thể cập nhật địa chỉ bất cứ lúc nào.</p>
+            <form id="profileForm" class="account-form">
+                <label>Họ và tên
+                    <input id="profileFullname" name="fullname" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+                </label>
+                <label>Số điện thoại
+                    <input id="profilePhone" name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" pattern="[0-9+().\-\s]{8,20}" required>
+                </label>
+                <label>Ngày sinh
+                    <input id="profileBirthDate" name="birthDate" type="date" autocomplete="bday" required>
+                </label>
+                <label class="account-address-field">Địa chỉ
+                    <textarea id="profileAddress" name="address" autocomplete="street-address" minlength="5" maxlength="300" rows="3" required></textarea>
+                </label>
+                <button type="submit" class="primary-btn" id="saveProfileBtn">Lưu thông tin</button>
+            </form>
+        </section>
+        <section class="account-card" id="verificationCard" aria-labelledby="verificationTitle" hidden>
+            <div class="card-heading"><div><span class="section-label">BẢO MẬT TÀI KHOẢN</span><h2 id="verificationTitle">Xác minh địa chỉ email</h2></div></div>
+            <p class="account-form-intro">Bạn cần xác minh email trước khi đặt hàng. Mở liên kết trong email xác minh rồi quay lại kiểm tra trạng thái.</p>
+            <div class="account-form-actions">
+                <button type="button" class="primary-btn" id="sendVerificationBtn">Gửi email xác minh</button>
+                <button type="button" class="secondary-btn" id="checkVerificationBtn">Tôi đã xác minh</button>
+            </div>
+        </section>
+        <section class="account-card" id="passwordCard" aria-labelledby="passwordTitle" hidden>
+            <div class="card-heading"><div><span class="section-label">BẢO MẬT TÀI KHOẢN</span><h2 id="passwordTitle">Mật khẩu</h2></div></div>
+            <p class="account-form-intro" id="passwordHelp"></p>
+            <form id="passwordForm" class="account-form">
+                <label id="currentPasswordGroup">Mật khẩu hiện tại
+                    <input id="currentPassword" type="password" autocomplete="current-password" minlength="6">
+                </label>
+                <label>Mật khẩu mới
+                    <input id="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+                </label>
+                <label>Xác nhận mật khẩu mới
+                    <input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="6" required>
+                </label>
+                <button type="submit" class="primary-btn" id="savePasswordBtn">Cập nhật mật khẩu</button>
+            </form>
+        </section>
+        <p class="account-message" id="accountMessage" role="status" aria-live="polite"></p>
+        <button type="button" class="logout-btn" id="logoutBtn">Đăng xuất</button>
+    </main>
+    <footer class="site-footer">
+        <a class="logo footer-logo" href="./index.html" aria-label="CoffeMindX — Trang chủ"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></a>
+        <p>Brew better moments. Cà phê cho những khoảnh khắc riêng.</p>
+        <div class="footer-links"><a href="./menu.html">Thực đơn</a><a href="./news.html">Tin tức</a><a href="./Google.html">Bảo mật</a><a href="mailto:hello@coffemindx.com">hello@coffemindx.com</a></div>
+        <small>© 2026 CoffeMindX. Brew better moments.</small>
+    </footer>
+    <script type="module" src="./src/javascript/account.js"></script>
+</body>
+</html>

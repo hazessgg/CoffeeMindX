@@ -1,0 +1,19 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'vLIrgia6byZTP7qB34A5ZaLXoCn2';
+    }
+
+    match /product-images/{userId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.auth.uid == userId
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow delete: if isAdmin() && request.auth.uid == userId;
+    }
+  }
+}

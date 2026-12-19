@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e8">
+    <title>Tạo tài khoản | CoffeMindX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./src/css/register.css">
+    <link rel="stylesheet" href="./src/css/premium.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell register-shell">
+        <aside class="auth-story">
+            <a class="auth-brand" href="./index.html" aria-label="CoffeMindX — Trang chủ"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></a>
+            <div class="auth-story-copy">
+                <p class="auth-eyebrow">JOIN THE COFFEE EXPERIENCE</p>
+                <h1>A better cup.<br><em>A better moment.</em></h1>
+                <p>Tham gia CoffeMindX và dành một khoảng nhỏ trong ngày cho điều bạn yêu thích.</p>
+            </div>
+            <span class="auth-image-note">A LITTLE MOMENT, JUST FOR YOU.</span>
+        </aside>
+        <section class="auth-panel" aria-labelledby="formTitle">
+            <a class="auth-back" href="./index.html"><span aria-hidden="true">←</span> Về trang chủ</a>
+            <div class="auth-form-wrap">
+                <p class="auth-kicker">BREW BETTER MOMENTS · BẮT ĐẦU TỪ ĐÂY</p>
+                <h2 id="formTitle">Tạo tài khoản.</h2>
+                <p class="auth-subtitle">Chỉ mất một phút để tham gia cùng chúng tôi.</p>
+                <form id="registerForm">
+                    <div class="input-group">
+                        <label for="fullname">Họ và tên</label>
+                        <input type="text" id="fullname" name="fullname" autocomplete="name" minlength="2" maxlength="80" placeholder="Tên của bạn" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Địa chỉ email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="ten@email.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="username">Tên người dùng</label>
+                        <input type="text" id="username" name="username" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9._-]+" title="Dùng chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang." placeholder="tennguoidung" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Mật khẩu</label>
+                        <div class="password-field">
+                            <input type="password" id="password" name="password" autocomplete="new-password" minlength="6" placeholder="Ít nhất 6 ký tự" required>
+                            <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Hiện mật khẩu">Hiện</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="confirmPassword">Xác nhận mật khẩu</label>
+                        <div class="password-field">
+                            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" minlength="6" placeholder="Nhập lại mật khẩu" required>
+                            <button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Hiện mật khẩu">Hiện</button>
+                        </div>
+                    </div>
+                    <label class="terms-option"><input type="checkbox" id="terms" name="terms" required><span>Tôi đồng ý với điều khoản và chính sách của CoffeMindX.</span></label>
+                    <p id="message" class="form-message" role="status" aria-live="polite"></p>
+                    <button class="auth-submit" type="submit" id="registerBtn">Tạo tài khoản <span aria-hidden="true">→</span></button>
+                </form>
+                <p class="auth-switch">Đã có tài khoản? <a href="./login.html">Đăng nhập</a></p>
+                <div class="auth-divider"><span>HOẶC</span></div>
+                <button type="button" id="google-login" class="google-btn">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="19" height="19">
+                    <span>Tiếp tục với Google</span>
+                </button>
+                <p class="auth-legal">Thông tin tài khoản được xử lý bằng Firebase Authentication.</p>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="./src/javascript/register.js"></script>
+</body>
+</html>

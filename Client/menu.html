@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e8">
+    <meta name="description" content="Khám phá thực đơn CoffeMindX — cà phê và những thức uống được pha chế tận tâm.">
+    <title>Thực đơn | CoffeMindX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="./src/css/premium.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Điều hướng chính">
+            <a class="logo" href="./index.html" aria-label="CoffeMindX — Trang chủ"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+            <div class="nav-links" id="navLinks">
+                <a href="./index.html">Trang chủ</a><a href="./index.html#about">Giới thiệu</a><a class="active" href="./menu.html" aria-current="page">Sản phẩm</a><a href="./news.html">Tin tức</a><a href="./index.html#contact">Liên hệ</a>
+            </div>
+            <div class="nav-actions" id="navActions">
+                <div class="auth-actions" id="authActions"><a class="text-link" href="./login.html">Đăng nhập</a></div>
+                <a class="cart-link" href="./order.html" aria-label="Giỏ hàng">Giỏ hàng <span class="cart-count" data-cart-count>0</span></a>
+                <a class="button button-dark button-small nav-order" href="./menu.html">Khám phá ngay <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="menu-page" id="main">
+        <section class="page-intro">
+            <p class="eyebrow">BREW BETTER MOMENTS</p>
+            <h1>Brew better<br><em>moments.</em></h1>
+            <p>Discover the art of coffee. Chọn hương vị hợp với khoảnh khắc hôm nay.</p>
+        </section>
+
+        <section class="catalog-section" aria-label="Danh sách sản phẩm">
+            <div class="catalog-toolbar">
+                <label class="search-field">
+                    <span class="visually-hidden">Tìm kiếm theo tên</span>
+                    <span aria-hidden="true">⌕</span>
+                    <input type="search" id="productSearch" placeholder="Tìm món bạn yêu thích" autocomplete="off">
+                </label>
+                <label class="filter-field">
+                    <span class="visually-hidden">Lọc theo danh mục</span>
+                    <select id="categoryFilter"><option value="">Tất cả danh mục</option></select>
+                </label>
+                <label class="filter-field">
+                    <span class="visually-hidden">Lọc theo trạng thái</span>
+                    <select id="statusFilter">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="published">Đang bán</option>
+                    </select>
+                </label>
+                <label class="filter-field">
+                    <span class="visually-hidden">Sắp xếp sản phẩm</span>
+                    <select id="sortFilter">
+                        <option value="newest">Mới nhất</option>
+                        <option value="price-asc">Giá thấp đến cao</option>
+                        <option value="price-desc">Giá cao đến thấp</option>
+                        <option value="name">Tên A–Z</option>
+                    </select>
+                </label>
+            </div>
+            <div class="price-filters">
+                <span>Khoảng giá</span>
+                <label><span class="visually-hidden">Giá thấp nhất</span><input id="minPrice" type="number" min="0" inputmode="numeric" placeholder="Từ"></label>
+                <span aria-hidden="true">—</span>
+                <label><span class="visually-hidden">Giá cao nhất</span><input id="maxPrice" type="number" min="0" inputmode="numeric" placeholder="Đến"></label>
+                <button class="text-link reset-filters" id="resetFilters" type="button">Xóa bộ lọc</button>
+            </div>
+            <p class="results-count" id="resultsCount" aria-live="polite"></p>
+            <div class="product-grid catalog-grid" id="menuProductList" aria-live="polite" aria-busy="true">
+                <div class="product-skeleton" aria-hidden="true"></div>
+                <div class="product-skeleton" aria-hidden="true"></div>
+                <div class="product-skeleton" aria-hidden="true"></div>
+            </div>
+            <p class="empty-state" id="menuEmpty" hidden>Chưa có món phù hợp với lựa chọn này. Thử thay đổi bộ lọc nhé.</p>
+            <p class="error-state" id="menuWarning" role="status" hidden></p>
+            <p class="error-state" id="menuError" role="alert" hidden>Chưa thể tải thực đơn. Vui lòng kiểm tra kết nối và thử lại.</p>
+            <div class="loading-state is-visible" id="menuLoading" role="status">Đang tải thực đơn…</div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="logo footer-logo" href="./index.html" aria-label="CoffeMindX — Trang chủ"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></a>
+        <p>Brew better moments. Cà phê cho những khoảnh khắc riêng.</p>
+        <div class="footer-links"><a href="./index.html#about">Giới thiệu</a><a href="./news.html">Tin tức</a><a href="./account.html">Tài khoản</a><a href="mailto:hello@coffemindx.com">Liên hệ</a></div>
+        <small>© 2026 CoffeMindX. Made with care.</small>
+    </footer>
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="./src/javascript/menu.js"></script>
+</body>
+</html>

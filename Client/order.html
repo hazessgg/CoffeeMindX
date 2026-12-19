@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e8">
+    <meta name="description" content="Giỏ hàng CoffeMindX của bạn.">
+    <title>Giỏ hàng | CoffeMindX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="./src/css/premium.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Điều hướng chính">
+            <a class="logo" href="./index.html" aria-label="CoffeMindX — Trang chủ"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+            <div class="nav-links" id="navLinks"><a href="./index.html">Trang chủ</a><a href="./index.html#about">Giới thiệu</a><a href="./menu.html">Sản phẩm</a><a href="./news.html">Tin tức</a><a href="./index.html#contact">Liên hệ</a></div>
+            <div class="nav-actions" id="navActions"><div class="auth-actions" id="authActions"><a class="text-link" href="./login.html">Đăng nhập</a></div><a class="cart-link" href="./order.html" aria-current="page" aria-label="Giỏ hàng">Giỏ hàng <span class="cart-count" data-cart-count>0</span></a><a class="button button-dark button-small nav-order" href="./menu.html">Khám phá ngay <span aria-hidden="true">↗</span></a></div>
+        </nav>
+    </header>
+    <main class="order-page" id="main">
+        <section class="page-intro order-intro">
+            <p class="eyebrow">BREW BETTER MOMENTS</p>
+            <h1>Your coffee<br><em>order.</em></h1>
+            <p>Điều chỉnh số lượng trước khi tiếp tục khám phá.</p>
+        </section>
+        <section class="cart-layout" aria-label="Nội dung giỏ hàng">
+            <div class="cart-items-panel">
+                <div class="cart-heading"><h2>Sản phẩm</h2><button class="text-link reset-filters" id="clearCart" type="button">Xóa giỏ hàng</button></div>
+                <div class="cart-items" id="cartItems" aria-live="polite"></div>
+                <p class="error-state" id="cartError" role="alert" hidden>Không thể đọc giỏ hàng đã lưu trên thiết bị này.</p>
+                <div class="empty-cart" id="emptyCart" hidden>
+                    <span class="empty-cart-icon" aria-hidden="true">C</span>
+                    <h2>Giỏ hàng đang trống.</h2>
+                    <p>Thực đơn hôm nay có thể có món dành cho bạn.</p>
+                    <a class="button button-dark" href="./menu.html">Khám phá thực đơn <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <aside class="cart-summary" aria-label="Tóm tắt giỏ hàng">
+                <p class="eyebrow">TÓM TẮT</p>
+                <div class="summary-row"><span>Số lượng</span><strong id="cartQuantity">0 món</strong></div>
+                <div class="summary-row summary-total"><span>Tạm tính</span><strong id="cartTotal">0 ₫</strong></div>
+                <p class="checkout-notice">Đơn hàng sẽ được lưu với trạng thái chưa thanh toán. Chọn chuyển khoản không tự động thu tiền; nhân viên xác nhận sau khi đối soát.</p>
+                <a class="button button-outline summary-continue" href="./menu.html">Tiếp tục chọn món</a>
+                <p class="summary-footnote">Chưa tính phí giao hàng. Không nhập mã OTP hoặc thông tin thẻ tại trang này.</p>
+            </aside>
+        </section>
+        <section class="checkout-panel" id="checkoutPanel" aria-labelledby="checkoutTitle">
+            <div class="checkout-heading"><div><p class="eyebrow">BƯỚC CUỐI</p><h2 id="checkoutTitle">Thông tin nhận hàng.</h2><p>Đăng nhập để gửi đơn đến cửa hàng.</p></div></div>
+            <div id="checkoutLogin" class="checkout-auth-notice" hidden>
+                <p>Vui lòng đăng nhập tài khoản để đặt đơn và theo dõi trạng thái.</p>
+                <a class="button button-dark" href="./login.html?next=order">Đăng nhập để tiếp tục <span aria-hidden="true">→</span></a>
+            </div>
+            <div id="checkoutAccountNotice" class="checkout-auth-notice" hidden>
+                <p id="checkoutAccountMessage"></p>
+                <a class="button button-dark" href="./account.html?next=order">Hoàn thiện tài khoản <span aria-hidden="true">→</span></a>
+            </div>
+            <form id="checkoutForm" class="checkout-form" hidden>
+                <div class="checkout-fields">
+                    <label class="checkout-field"><span>Người nhận</span><input id="customerName" name="customerName" autocomplete="name" minlength="2" maxlength="100" required></label>
+                    <label class="checkout-field"><span>Số điện thoại</span><input id="customerPhone" name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" placeholder="09xx xxx xxx" required></label>
+                    <label class="checkout-field checkout-address"><span>Địa chỉ giao hàng</span><textarea id="customerAddress" name="address" autocomplete="street-address" minlength="5" maxlength="300" rows="3" placeholder="Số nhà, đường, phường/xã, quận/huyện…" required></textarea></label>
+                    <label class="checkout-field"><span>Phương thức thanh toán</span><select id="paymentMethod" name="paymentMethod"><option value="cash_on_delivery">Tiền mặt khi nhận hàng</option><option value="bank_transfer">Chuyển khoản (xác nhận thủ công)</option></select></label>
+                </div>
+                <p class="checkout-note">Đơn hàng được tạo ở trạng thái “Chờ xác nhận” và “Chưa thanh toán”. Nếu chọn chuyển khoản, nhân viên sẽ hướng dẫn và xác nhận sau khi nhận được tiền.</p>
+                <p class="checkout-message" id="checkoutMessage" role="status" aria-live="polite"></p>
+                <button class="button button-dark checkout-submit" id="submitOrder" type="submit">Gửi đơn hàng <span aria-hidden="true">→</span></button>
+            </form>
+            <div id="orderConfirmation" class="order-confirmation" hidden></div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <a class="logo footer-logo" href="./index.html" aria-label="CoffeMindX — Trang chủ"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></a>
+        <p>Brew better moments. Cà phê cho những khoảnh khắc riêng.</p>
+        <div class="footer-links"><a href="./menu.html">Thực đơn</a><a href="./news.html">Tin tức</a><a href="./account.html">Tài khoản</a><a href="mailto:hello@coffemindx.com">Liên hệ</a></div>
+        <small>© 2026 CoffeMindX. Made with care.</small>
+    </footer>
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="./src/javascript/order.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e8">
+    <title>Tài khoản &amp; bảo mật | CoffeMindX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./src/css/Google.css">
+    <link rel="stylesheet" href="./src/css/premium.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Điều hướng chính">
+            <a class="logo" href="./index.html" aria-label="CoffeMindX — Trang chủ"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+            <div class="nav-links" id="navLinks">
+                <a href="./index.html">Trang chủ</a><a href="./index.html#about">Giới thiệu</a><a href="./menu.html">Sản phẩm</a><a href="./news.html">Tin tức</a><a href="./account.html" class="active" aria-current="page">Tài khoản</a><a href="./index.html#contact">Liên hệ</a>
+            </div>
+            <div class="nav-actions"><a class="cart-link" href="./order.html">Giỏ hàng <span class="cart-count" data-cart-count>0</span></a><button type="button" id="logout-btn" class="logout-btn">Đăng xuất</button></div>
+        </nav>
+    </header>
+    <main class="account-container" id="main">
+        <div class="page-heading">
+            <span>TÀI KHOẢN CỦA BẠN</span>
+            <h1>Thông tin &amp; bảo mật</h1>
+            <p>Quản lý thông tin tài khoản và phương thức đăng nhập CoffeMindX.</p>
+        </div>
+
+        <section class="account-card profile-card" aria-labelledby="profileTitle">
+            <div class="card-heading"><div><span class="section-label">HỒ SƠ</span><h2 id="profileTitle">Thông tin cá nhân</h2></div></div>
+            <div class="profile-content">
+                <div class="avatar"><img id="user-photo" alt="" hidden><span class="account-avatar-fallback" id="user-initials">C</span></div>
+                <div class="profile-details">
+                    <h3 id="user-name">Đang tải…</h3>
+                    <p id="user-email"></p>
+                    <span class="account-status" id="account-status">Đang kiểm tra…</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="account-card" aria-labelledby="accountInfoTitle">
+            <div class="card-heading"><div><span class="section-label">TÀI KHOẢN</span><h2 id="accountInfoTitle">Thông tin đăng nhập</h2></div></div>
+            <div class="info-list">
+                <div class="info-item"><span>Họ và tên</span><strong id="info-name">Đang tải…</strong></div>
+                <div class="info-item"><span>Email</span><strong id="info-email">Đang tải…</strong></div>
+                <div class="info-item"><span>Ngày tạo</span><strong id="created-at">Đang tải…</strong></div>
+                <div class="info-item"><span>Phương thức</span><strong id="login-method">Đang tải…</strong></div>
+            </div>
+        </section>
+
+        <section class="account-card google-card" aria-labelledby="googleTitle">
+            <div class="card-heading"><div><span class="section-label">PHƯƠNG THỨC ĐĂNG NHẬP</span><h2 id="googleTitle">Tài khoản Google</h2></div></div>
+            <div class="google-content">
+                <div class="google-icon"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="27" height="27"></div>
+                <div class="google-details"><h3>Google</h3><p id="google-status">Đang kiểm tra trạng thái…</p><span id="google-email"></span></div>
+                <div class="google-actions">
+                    <button type="button" id="link-google" class="primary-btn" hidden>Liên kết Google</button>
+                    <button type="button" id="unlink-google" class="secondary-btn" hidden>Hủy liên kết</button>
+                </div>
+            </div>
+            <p class="security-note">Chỉ hủy liên kết khi bạn còn một phương thức đăng nhập khác. CoffeMindX không lưu mật khẩu Google của bạn.</p>
+        </section>
+        <p id="account-message" class="account-message" role="status" aria-live="polite"></p>
+        <a href="./account.html" class="back-home">← Quay lại tài khoản</a>
+    </main>
+    <footer class="account-footer">
+        <a class="logo footer-logo" href="./index.html" aria-label="CoffeMindX — Trang chủ"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></a>
+        <div class="account-footer__links"><a href="./menu.html">Thực đơn</a><a href="./news.html">Tin tức</a><a href="./account.html">Tài khoản</a><a href="mailto:hello@coffemindx.com">hello@coffemindx.com</a></div>
+        <small>© 2026 CoffeMindX · Brew better moments.</small>
+    </footer>
+    <script type="module" src="./src/javascript/Google.js"></script>
+</body>
+</html>

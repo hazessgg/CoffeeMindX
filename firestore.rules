@@ -1,0 +1,371 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'vLIrgia6byZTP7qB34A5ZaLXoCn2';
+    }
+
+    function hasCompleteUserProfile(userId) {
+      let profilePath = /databases/$(database)/documents/users/$(userId);
+      return exists(profilePath)
+        && get(profilePath).data.fullname is string
+        && get(profilePath).data.fullname.size() >= 2
+        && get(profilePath).data.fullname.size() <= 80
+        && get(profilePath).data.phone is string
+        && get(profilePath).data.phone.matches('^[0-9+(). -]{8,20}$')
+        && get(profilePath).data.birthDate is string
+        && get(profilePath).data.birthDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && get(profilePath).data.address is string
+        && get(profilePath).data.address.size() >= 5
+        && get(profilePath).data.address.size() <= 300;
+    }
+
+    function validProductImage(imageUrl) {
+      return imageUrl is string
+        && (
+          imageUrl.size() <= 2048
+          || (
+            imageUrl.size() <= 500000
+            && imageUrl.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+')
+          )
+        );
+    }
+
+    function productIsValid(data) {
+      return data.keys().hasAll([
+          'name',
+          'price',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 120
+        && data.price is int
+        && data.price >= 0
+        && data.price <= 1000000000
+        && data.status in ['published', 'draft']
+        && data.description is string
+        && data.description.size() <= 1000
+        && data.category is string
+        && data.category.size() > 0
+        && data.category.size() <= 60
+        && validProductImage(data.imageUrl)
+        && (
+          !('imagePath' in data)
+          || (
+            data.imagePath is string
+            && data.imagePath.size() <= 512
+          )
+        );
+    }
+
+    function validOrderItem(item) {
+      let productPath = /databases/$(database)/documents/products/$(item.productId);
+      return item is map
+        && item.keys().hasAll(['productId', 'name', 'unitPrice', 'quantity'])
+        && item.keys().hasOnly(['productId', 'name', 'unitPrice', 'quantity'])
+        && item.productId is string
+        && item.name is string
+        && item.name.size() > 0
+        && item.name.size() <= 120
+        && item.unitPrice is int
+        && item.unitPrice >= 0
+        && item.quantity is int
+        && item.quantity >= 1
+        && item.quantity <= 20
+        && exists(productPath)
+        && get(productPath).data.status == 'published'
+        && get(productPath).data.name == item.name
+        && get(productPath).data.price == item.unitPrice;
+    }
+
+    function itemAtIsValid(order, index) {
+      return order.items.size() > index
+        ? validOrderItem(order.items[index])
+        : true;
+    }
+
+    function itemAmountAt(order, index) {
+      return order.items.size() > index
+        ? order.items[index].unitPrice * order.items[index].quantity
+        : 0;
+    }
+
+    function orderTotalMatches(order) {
+      return order.total == (
+        itemAmountAt(order, 0)
+        + itemAmountAt(order, 1)
+        + itemAmountAt(order, 2)
+        + itemAmountAt(order, 3)
+        + itemAmountAt(order, 4)
+        + itemAmountAt(order, 5)
+        + itemAmountAt(order, 6)
+        + itemAmountAt(order, 7)
+        + itemAmountAt(order, 8)
+        + itemAmountAt(order, 9)
+      );
+    }
+
+    function validNewOrder(order) {
+      return order.keys().hasAll([
+          'userId',
+          'customerName',
+          'phone',
+          'address',
+          'items',
+          'total',
+          'paymentMethod',
+          'paymentStatus',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && order.keys().hasOnly([
+          'userId',
+          'customerName',
+          'phone',
+          'address',
+          'items',
+          'total',
+          'paymentMethod',
+          'paymentStatus',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && order.userId == request.auth.uid
+        && request.auth.token.email_verified == true
+        && hasCompleteUserProfile(request.auth.uid)
+        && order.customerName is string
+        && order.customerName.size() >= 2
+        && order.customerName.size() <= 100
+        && order.phone is string
+        && order.phone.size() >= 8
+        && order.phone.size() <= 20
+        && order.address is string
+        && order.address.size() >= 5
+        && order.address.size() <= 300
+        && order.items is list
+        && order.items.size() >= 1
+        && order.items.size() <= 10
+        && itemAtIsValid(order, 0)
+        && itemAtIsValid(order, 1)
+        && itemAtIsValid(order, 2)
+        && itemAtIsValid(order, 3)
+        && itemAtIsValid(order, 4)
+        && itemAtIsValid(order, 5)
+        && itemAtIsValid(order, 6)
+        && itemAtIsValid(order, 7)
+        && itemAtIsValid(order, 8)
+        && itemAtIsValid(order, 9)
+        && order.total is int
+        && order.total >= 0
+        && order.total <= 10000000000
+        && orderTotalMatches(order)
+        && order.paymentMethod in ['cash_on_delivery', 'bank_transfer']
+        && order.paymentStatus == 'unpaid'
+        && order.status == 'pending'
+        && order.createdAt == request.time
+        && order.updatedAt == request.time;
+    }
+
+    function validDeliveryTransition(previous, next) {
+      return previous == next
+        || (previous == 'pending' && next == 'preparing')
+        || (previous == 'preparing' && next == 'ready')
+        || (previous == 'ready' && next == 'delivering')
+        || (previous == 'delivering' && next == 'delivered')
+        || (
+          previous in ['pending', 'preparing', 'ready', 'delivering']
+          && next == 'cancelled'
+        );
+    }
+
+    function validPaymentTransition(previous, next) {
+      return previous == next
+        || (previous == 'unpaid' && next == 'paid')
+        || (previous == 'paid' && next == 'refunded');
+    }
+
+    match /users/{userId} {
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll([
+          'uid',
+          'fullname',
+          'username',
+          'email',
+          'role',
+          'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid',
+          'fullname',
+          'username',
+          'email',
+          'role',
+          'createdAt',
+          'phone',
+          'birthDate',
+          'address',
+          'updatedAt'
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.fullname is string
+        && request.resource.data.username is string
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'user'
+        && request.resource.data.createdAt == request.time
+        && (
+          !('phone' in request.resource.data)
+          || (
+            request.resource.data.phone is string
+            && request.resource.data.phone.matches('^[0-9+(). -]{8,20}$')
+          )
+        )
+        && (
+          !('birthDate' in request.resource.data)
+          || (
+            request.resource.data.birthDate is string
+            && request.resource.data.birthDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          )
+        )
+        && (
+          !('address' in request.resource.data)
+          || (
+            request.resource.data.address is string
+            && request.resource.data.address.size() >= 5
+            && request.resource.data.address.size() <= 300
+          )
+        );
+
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'fullname',
+          'phone',
+          'birthDate',
+          'address',
+          'updatedAt'
+        ])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.username == resource.data.username
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.fullname is string
+        && request.resource.data.fullname.size() >= 2
+        && request.resource.data.fullname.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^[0-9+(). -]{8,20}$')
+        && request.resource.data.birthDate is string
+        && request.resource.data.birthDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.address is string
+        && request.resource.data.address.size() >= 5
+        && request.resource.data.address.size() <= 300
+        && request.resource.data.updatedAt == request.time;
+
+      allow read: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /products/{productId} {
+      allow read: if isAdmin() || resource.data.status == 'published';
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'name',
+          'price',
+          'status',
+          'description',
+          'category',
+          'imageUrl',
+          'imagePath',
+          'createdAt',
+          'updatedAt'
+        ])
+        && productIsValid(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name',
+          'price',
+          'status',
+          'description',
+          'category',
+          'imageUrl',
+          'imagePath',
+          'updatedAt'
+        ])
+        && productIsValid(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow create: if request.auth != null && validNewOrder(request.resource.data);
+      allow read: if isAdmin() || (
+        request.auth != null && resource.data.userId == request.auth.uid
+      );
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status',
+          'paymentStatus',
+          'paidAt',
+          'refundedAt',
+          'adminNote',
+          'updatedAt'
+        ])
+        && request.resource.data.status in [
+          'pending',
+          'preparing',
+          'ready',
+          'delivering',
+          'delivered',
+          'cancelled'
+        ]
+        && request.resource.data.paymentStatus in ['unpaid', 'paid', 'refunded']
+        && validDeliveryTransition(resource.data.status, request.resource.data.status)
+        && validPaymentTransition(resource.data.paymentStatus, request.resource.data.paymentStatus)
+        && request.resource.data.updatedAt == request.time
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['paidAt'])
+          || request.resource.data.paidAt == request.time
+        )
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['refundedAt'])
+          || request.resource.data.refundedAt == request.time
+        )
+        && (
+          request.resource.data.paymentStatus != 'paid'
+          || (
+            'paidAt' in request.resource.data
+            && request.resource.data.paidAt is timestamp
+          )
+        )
+        && (
+          request.resource.data.paymentStatus != 'refunded'
+          || (
+            'refundedAt' in request.resource.data
+            && request.resource.data.refundedAt is timestamp
+          )
+        )
+        && (
+          request.resource.data.status != 'cancelled'
+          || request.resource.data.paymentStatus in ['unpaid', 'refunded']
+        )
+        && (
+          !('adminNote' in request.resource.data)
+          || (
+            request.resource.data.adminNote is string
+            && request.resource.data.adminNote.size() <= 500
+          )
+        );
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e8">
+    <title>Đăng nhập | CoffeMindX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./src/css/login.css">
+    <link rel="stylesheet" href="./src/css/premium.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <aside class="auth-story">
+            <a class="auth-brand" href="./index.html" aria-label="CoffeMindX — Trang chủ"><span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span><span class="brand-wordmark">Coffe<span>MindX</span></span></a>
+            <div class="auth-story-copy">
+                <p class="auth-eyebrow">WELCOME BACK</p>
+                <h1>Your perfect<br><em>coffee moment.</em></h1>
+                <p>Đăng nhập để tiếp tục khám phá những hương vị bạn yêu thích.</p>
+            </div>
+            <span class="auth-image-note">GOOD COFFEE. GOOD MOMENTS.</span>
+        </aside>
+        <section class="auth-panel" aria-labelledby="formTitle">
+            <a class="auth-back" href="./index.html"><span aria-hidden="true">←</span> Về trang chủ</a>
+            <div class="auth-form-wrap">
+                <p class="auth-kicker">COFFEMINDX · BREW BETTER MOMENTS</p>
+                <h2 id="formTitle">Thật vui khi gặp lại.</h2>
+                <p class="auth-subtitle">Đăng nhập để tiếp tục trải nghiệm.</p>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="email">Địa chỉ email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="ten@email.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Mật khẩu</label>
+                        <div class="password-field">
+                            <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+                            <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Hiện mật khẩu">Hiện</button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-option"><input type="checkbox" id="remember" name="remember"> <span>Ghi nhớ đăng nhập</span></label>
+                        <button class="inline-button" type="button" id="forgotPassword">Quên mật khẩu?</button>
+                    </div>
+                    <p id="message" class="form-message" role="status" aria-live="polite"></p>
+                    <button class="auth-submit" type="submit" id="loginBtn">Đăng nhập <span aria-hidden="true">→</span></button>
+                </form>
+                <p class="auth-switch">Chưa có tài khoản? <a href="./register.html">Tạo tài khoản</a></p>
+                <div class="auth-divider"><span>HOẶC</span></div>
+                <button type="button" id="google-login" class="google-btn">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="19" height="19">
+                    <span>Tiếp tục với Google</span>
+                </button>
+                <p class="auth-legal">Bằng việc tiếp tục, bạn đồng ý với các điều khoản sử dụng của CoffeMindX.</p>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="./src/javascript/login.js"></script>
+</body>
+</html>
