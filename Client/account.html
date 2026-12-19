@@ -26,6 +26,11 @@
             <p class="account-eyebrow">TÀI KHOẢN CỦA BẠN</p>
             <h1 id="accountName">Đang tải tài khoản…</h1>
             <p class="account-email" id="accountEmail"></p>
+            <span class="account-status" id="accountVerificationStatus">Đang kiểm tra xác thực…</span>
+            <div class="info-list account-session-details">
+                <div class="info-item"><span>Ngày tạo</span><strong id="accountCreatedAt">Đang tải…</strong></div>
+                <div class="info-item"><span>Phương thức đăng nhập</span><strong id="accountLoginMethod">Đang tải…</strong></div>
+            </div>
             <a class="button button-outline" href="./Google.html">Quản lý phương thức đăng nhập</a>
         </section>
         <section class="account-card account-edit-card" aria-labelledby="profileFormTitle">
@@ -60,13 +65,13 @@
             <p class="account-form-intro" id="passwordHelp"></p>
             <form id="passwordForm" class="account-form">
                 <label id="currentPasswordGroup">Mật khẩu hiện tại
-                    <input id="currentPassword" type="password" autocomplete="current-password" minlength="6">
+                    <input id="currentPassword" type="password" autocomplete="current-password" minlength="8">
                 </label>
                 <label>Mật khẩu mới
-                    <input id="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+                    <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
                 </label>
                 <label>Xác nhận mật khẩu mới
-                    <input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="6" required>
+                    <input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" required>
                 </label>
                 <button type="submit" class="primary-btn" id="savePasswordBtn">Cập nhật mật khẩu</button>
             </form>

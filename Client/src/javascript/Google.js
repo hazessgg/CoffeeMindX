@@ -4,10 +4,10 @@ import {
     linkWithPopup,
     onAuthStateChanged,
     reload,
-    signOut,
     unlink
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { ensureUserProfile, isAccountVerified, isProfileComplete } from "./auth-profile.js";
+import { signOutEverywhere } from "./auth-api.js";
 import { initializeSite } from "./site.js";
 
 initializeSite();
@@ -167,7 +167,7 @@ unlinkButton.addEventListener("click", async () => {
 logoutButton.addEventListener("click", async () => {
     logoutButton.disabled = true;
     try {
-        await signOut(auth);
+        await signOutEverywhere(auth);
     } catch (error) {
         console.error("Could not sign out:", error);
         showMessage("Không thể đăng xuất. Vui lòng thử lại.", "error");

@@ -4,7 +4,11 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
       return request.auth != null
-        && request.auth.uid == 'vLIrgia6byZTP7qB34A5ZaLXoCn2';
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.uid == 'vLIrgia6byZTP7qB34A5ZaLXoCn2'
+          || request.auth.token.admin == true
+        );
     }
 
     function hasCompleteUserProfile(userId) {
@@ -24,10 +28,7 @@ service cloud.firestore {
 
     function hasVerifiedIdentity() {
       return request.auth != null
-        && (
-          request.auth.token.email_verified == true
-          || request.auth.token.firebase.sign_in_provider == 'google.com'
-        );
+        && request.auth.token.email_verified == true;
     }
 
     function validProductImage(imageUrl) {
@@ -202,6 +203,7 @@ service cloud.firestore {
     match /users/{userId} {
       allow create: if request.auth != null
         && request.auth.uid == userId
+        && hasVerifiedIdentity()
         && request.resource.data.keys().hasAll([
           'uid',
           'fullname',
@@ -253,6 +255,7 @@ service cloud.firestore {
 
       allow update: if request.auth != null
         && request.auth.uid == userId
+        && hasVerifiedIdentity()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'fullname',
           'phone',
@@ -277,7 +280,9 @@ service cloud.firestore {
         && request.resource.data.address.size() <= 300
         && request.resource.data.updatedAt == request.time;
 
-      allow read: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null
+        && request.auth.uid == userId
+        && hasVerifiedIdentity();
     }
 
     match /products/{productId} {
@@ -317,7 +322,9 @@ service cloud.firestore {
     match /orders/{orderId} {
       allow create: if request.auth != null && validNewOrder(request.resource.data);
       allow read: if isAdmin() || (
-        request.auth != null && resource.data.userId == request.auth.uid
+        request.auth != null
+        && resource.data.userId == request.auth.uid
+        && hasVerifiedIdentity()
       );
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
@@ -374,6 +381,14 @@ service cloud.firestore {
           )
         );
       allow delete: if false;
+    }
+
+    match /authOtpChallenges/{challengeId} {
+      allow read, write: if false;
+    }
+
+    match /authRateLimits/{limitId} {
+      allow read, write: if false;
     }
   }
 }

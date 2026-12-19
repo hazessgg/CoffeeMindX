@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e8">
+    <title>Xác thực Gmail | CoffeMindX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="./src/css/verify-email.css">
+    <link rel="stylesheet" href="./src/css/premium.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell verification-shell">
+        <aside class="auth-story">
+            <a class="auth-brand" href="./index.html" aria-label="CoffeMindX — Trang chủ">
+                <span class="brand-mark" aria-hidden="true"><img src="./src/img/logo.png" alt=""></span>
+                <span class="brand-wordmark">Coffe<span>MindX</span></span>
+            </a>
+            <div class="auth-story-copy">
+                <p class="auth-eyebrow">A MOMENT WORTH VERIFYING</p>
+                <h1>Your coffee<br><em>journey begins.</em></h1>
+                <p>Chỉ một bước xác thực nhỏ để bảo vệ tài khoản và những khoảnh khắc của bạn.</p>
+            </div>
+            <span class="auth-image-note">GOOD COFFEE. GOOD MOMENTS.</span>
+        </aside>
+        <section class="auth-panel" aria-labelledby="verifyTitle">
+            <a class="auth-back" href="./login.html"><span aria-hidden="true">←</span> Quay lại đăng nhập</a>
+            <div class="auth-form-wrap">
+                <div class="verification-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="4" y="7" width="24" height="18" rx="3"></rect>
+                        <path d="m6 10 10 8 10-8"></path>
+                    </svg>
+                </div>
+                <p class="auth-kicker">COFFEMINDX · BẢO MẬT TÀI KHOẢN</p>
+                <h2 id="verifyTitle">Xác thực tài khoản của bạn.</h2>
+                <p class="auth-subtitle" id="verificationIntro">Nhập mã gồm 6 chữ số đã gửi đến Gmail của bạn.</p>
+
+                <form id="startVerificationForm" class="verification-start" hidden>
+                    <div class="input-group">
+                        <label for="verificationEmail">Địa chỉ Gmail</label>
+                        <input id="verificationEmail" type="email" autocomplete="email" placeholder="ten@gmail.com" pattern="[^\s@]+@gmail[.]com" title="Vui lòng dùng một địa chỉ Gmail." required>
+                    </div>
+                    <p class="verification-help">Tài khoản Google hiện chưa cung cấp Gmail đã xác thực. Hãy nhập Gmail của bạn để nhận mã xác minh.</p>
+                    <button class="auth-submit" id="startVerificationButton" type="submit">Gửi mã xác thực <span aria-hidden="true">→</span></button>
+                </form>
+
+                <form id="otpForm" hidden>
+                    <p class="verification-recipient">Mã được gửi đến <strong id="verificationRecipient"></strong></p>
+                    <div class="otp-inputs" role="group" aria-label="Nhập mã xác thực gồm 6 chữ số">
+                        <input class="otp-digit" data-otp-digit type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]" aria-label="Số thứ nhất" required>
+                        <input class="otp-digit" data-otp-digit type="text" inputmode="numeric" maxlength="1" aria-label="Số thứ hai" required>
+                        <input class="otp-digit" data-otp-digit type="text" inputmode="numeric" maxlength="1" aria-label="Số thứ ba" required>
+                        <input class="otp-digit" data-otp-digit type="text" inputmode="numeric" maxlength="1" aria-label="Số thứ tư" required>
+                        <input class="otp-digit" data-otp-digit type="text" inputmode="numeric" maxlength="1" aria-label="Số thứ năm" required>
+                        <input class="otp-digit" data-otp-digit type="text" inputmode="numeric" maxlength="1" aria-label="Số thứ sáu" required>
+                    </div>
+                    <p class="verification-help">Mã có hiệu lực trong 5 phút. Không chia sẻ mã này với bất kỳ ai.</p>
+                    <p id="countdown" class="verification-countdown" aria-live="polite"></p>
+                    <button class="auth-submit" id="verifyButton" type="submit">Xác nhận Gmail <span aria-hidden="true">→</span></button>
+                    <div class="verification-actions">
+                        <button class="inline-button" id="resendButton" type="button" disabled>Gửi lại mã</button>
+                        <button class="inline-button" id="changeEmailButton" type="button">Thay đổi Gmail</button>
+                    </div>
+                </form>
+                <div id="changeEmailForm" class="change-email-form" hidden>
+                    <label for="newVerificationEmail">Gmail mới</label>
+                    <div class="change-email-row">
+                        <input id="newVerificationEmail" type="email" autocomplete="email" placeholder="ten@gmail.com" pattern="[^\s@]+@gmail[.]com" required>
+                        <button class="secondary-btn" id="saveEmailButton" type="button">Cập nhật</button>
+                    </div>
+                </div>
+
+                <p id="message" class="form-message" role="status" aria-live="polite"></p>
+                <a class="verification-login" id="loginAfterVerification" href="./login.html" hidden>Đăng nhập để tiếp tục</a>
+                <p class="auth-legal">Không nhận được mã? Kiểm tra thư rác hoặc thử gửi lại khi hết thời gian chờ.</p>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="./src/javascript/verify-email.js"></script>
+</body>
+</html>

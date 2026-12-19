@@ -1,8 +1,8 @@
 import { auth, db } from "./firebase.js";
 import {
-    onIdTokenChanged,
-    signOut
+    onIdTokenChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { signOutEverywhere } from "./auth-api.js";
 import {
     addDoc,
     collection,
@@ -994,7 +994,7 @@ document.getElementById("productSearch").addEventListener("input", renderProduct
 document.getElementById("productStatusFilter").addEventListener("change", renderProducts);
 document.getElementById("adminLogout").addEventListener("click", async () => {
     try {
-        await signOut(auth);
+        await signOutEverywhere(auth);
         showGate("Đã đăng xuất", "Phiên quản trị đã kết thúc.", true);
     } catch (error) {
         toast(escapeError(error), "error");
@@ -1003,7 +1003,7 @@ document.getElementById("adminLogout").addEventListener("click", async () => {
 gateLogout.addEventListener("click", async () => {
     gateLogout.disabled = true;
     try {
-        await signOut(auth);
+        await signOutEverywhere(auth);
         showGate("Đã đăng xuất", "Phiên tài khoản này đã kết thúc.", true);
     } catch (error) {
         document.getElementById("gateMessage").textContent = escapeError(error);

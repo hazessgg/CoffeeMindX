@@ -33,24 +33,20 @@
                         <input type="text" id="fullname" name="fullname" autocomplete="name" minlength="2" maxlength="80" placeholder="Tên của bạn" required>
                     </div>
                     <div class="input-group">
-                        <label for="email">Địa chỉ email</label>
-                        <input type="email" id="email" name="email" autocomplete="email" placeholder="ten@email.com" required>
-                    </div>
-                    <div class="input-group">
-                        <label for="username">Tên người dùng</label>
-                        <input type="text" id="username" name="username" autocomplete="username" minlength="3" maxlength="30" pattern="(?:[A-Za-z0-9._]|-)+" title="Dùng chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang." placeholder="tennguoidung" required>
+                        <label for="email">Địa chỉ Gmail</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="ten@gmail.com" pattern="[^\s@]+@gmail[.]com" title="Vui lòng dùng một địa chỉ Gmail." required>
                     </div>
                     <div class="input-group">
                         <label for="password">Mật khẩu</label>
                         <div class="password-field">
-                            <input type="password" id="password" name="password" autocomplete="new-password" minlength="6" placeholder="Ít nhất 6 ký tự" required>
+                            <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Ít nhất 8 ký tự" required>
                             <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Hiện mật khẩu">Hiện</button>
                         </div>
                     </div>
                     <div class="input-group">
                         <label for="confirmPassword">Xác nhận mật khẩu</label>
                         <div class="password-field">
-                            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" minlength="6" placeholder="Nhập lại mật khẩu" required>
+                            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Nhập lại mật khẩu" required>
                             <button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Hiện mật khẩu">Hiện</button>
                         </div>
                     </div>
@@ -64,7 +60,7 @@
                     <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="19" height="19">
                     <span>Tiếp tục với Google</span>
                 </button>
-                <p class="auth-legal">Thông tin tài khoản được xử lý bằng Firebase Authentication.</p>
+                <p class="auth-legal">Mật khẩu được Firebase Authentication bảo vệ. Mã xác thực được gửi từ máy chủ CoffeeMindX.</p>
             </div>
         </section>
     </main>

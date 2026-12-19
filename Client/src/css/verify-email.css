@@ -1,0 +1,33 @@
+@import url("./auth.css");
+
+.verification-shell { grid-template-columns: minmax(0, .9fr) minmax(440px, 1.1fr); }
+.verification-shell .auth-panel { padding-top: 52px; padding-bottom: 42px; }
+.verification-shell .auth-form-wrap { max-width: 410px; }
+.verification-icon { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 20px; border: 1px solid rgba(182,138,86,.32); border-radius: 50%; background: #f7f0e7; color: var(--caramel); }
+.verification-icon svg { width: 24px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.verification-shell .auth-subtitle { margin-bottom: 22px; line-height: 1.7; }
+.verification-recipient { margin: 0 0 18px; color: var(--muted); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.verification-recipient strong { color: var(--espresso); }
+.otp-inputs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
+.otp-digit { width: 100%; height: 54px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--espresso); font-size: 22px; font-weight: 700; text-align: center; transition: border-color .2s ease, box-shadow .2s ease; }
+.otp-digit:focus { border-color: var(--caramel); outline: 0; box-shadow: 0 0 0 3px rgba(185,130,80,.12); }
+.verification-help { margin: 12px 0 16px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.verification-countdown { min-height: 16px; margin: -5px 0 10px; color: var(--muted); font-size: 10px; }
+.verification-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 17px; }
+.verification-actions .inline-button:disabled { cursor: not-allowed; opacity: .5; }
+.change-email-form { margin-top: 19px; padding: 16px; border: 1px solid var(--line); background: #fdfbf8; }
+.change-email-form label { display: block; margin-bottom: 7px; color: var(--espresso); font-size: 10px; font-weight: 600; }
+.change-email-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.change-email-row input, .verification-start input { width: 100%; min-width: 0; height: 43px; padding: 0 11px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink); font-size: 11px; }
+.change-email-row input:focus, .verification-start input:focus { border-color: var(--caramel); outline: 0; box-shadow: 0 0 0 3px rgba(185,130,80,.12); }
+.secondary-btn { padding: 0 13px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--espresso); font-size: 10px; font-weight: 600; }
+.secondary-btn:hover:not(:disabled) { border-color: var(--caramel); }
+.verification-start .input-group { margin-bottom: 13px; }
+.verification-login { display: inline-block; margin-top: 14px; color: var(--caramel); font-size: 11px; font-weight: 700; }
+
+@media (max-width: 640px) {
+    .verification-shell .auth-panel { padding-top: 65px; }
+    .verification-shell .auth-form-wrap { padding-top: 0; }
+    .otp-inputs { gap: 6px; }
+    .otp-digit { height: 49px; font-size: 19px; }
+}

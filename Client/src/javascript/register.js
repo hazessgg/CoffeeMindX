@@ -1,13 +1,14 @@
 import { auth } from "./firebase.js";
 import {
-    createUserWithEmailAndPassword,
-    updateProfile,
-    sendEmailVerification,
     GoogleAuthProvider,
     signInWithPopup
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { ensureUserProfile, isAccountVerified, isProfileComplete } from "./auth-profile.js";
-import { initializeSite } from "./site.js";
+import {
+    AuthApiError,
+    authRequest,
+    createServerSession
+} from "./auth-api.js";
+import { ensureUserProfile, isProfileComplete } from "./auth-profile.js";
 
 const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
@@ -15,21 +16,12 @@ const submitButton = document.getElementById("registerBtn");
 const googleButton = document.getElementById("google-login");
 const requestedDestination = new URLSearchParams(window.location.search).get("next");
 const loginLink = document.querySelector(".auth-switch a");
+const safeDestination = ["order", "google", "admin"].includes(requestedDestination)
+    ? requestedDestination
+    : "";
 
-initializeSite();
-
-if (loginLink && ["order", "google"].includes(requestedDestination)) {
-    loginLink.href = `./login.html?next=${requestedDestination}`;
-}
-
-function accountSetupUrl(verificationFailed = false) {
-    const params = new URLSearchParams();
-    if (verificationFailed) params.set("verification", "send-failed");
-    if (["order", "google"].includes(requestedDestination)) {
-        params.set("next", requestedDestination);
-    }
-    const query = params.toString();
-    return `./account.html${query ? `?${query}` : ""}`;
+if (loginLink && safeDestination) {
+    loginLink.href = `./login.html?next=${encodeURIComponent(safeDestination)}`;
 }
 
 function setMessage(text, type = "error") {
@@ -50,36 +42,64 @@ function setPasswordToggles() {
     });
 }
 
-function errorMessage(error) {
+function registerErrorMessage(error) {
+    if (error instanceof AuthApiError) {
+        const messages = {
+            email_in_use: "Gmail này đã được đăng ký. Hãy đăng nhập hoặc dùng Gmail khác.",
+            gmail_required: "Vui lòng dùng một địa chỉ Gmail hợp lệ.",
+            email_delivery_failed: "Tài khoản đã được tạo nhưng chưa gửi được mã. Hãy đăng nhập để yêu cầu gửi lại.",
+            email_not_configured: "Dịch vụ gửi email chưa được cấu hình. Vui lòng liên hệ quản trị viên.",
+            registration_rate_limited: "Bạn đã thử đăng ký quá nhiều lần. Hãy thử lại sau.",
+            invalid_registration: "Vui lòng kiểm tra lại Gmail và mật khẩu.",
+            password_mismatch: "Mật khẩu xác nhận không khớp.",
+            invalid_name: "Họ tên cần có từ 2 đến 80 ký tự.",
+            invalid_password: "Mật khẩu cần có từ 8 đến 128 ký tự.",
+            terms_required: "Vui lòng đồng ý với điều khoản trước khi đăng ký.",
+            auth_backend_not_configured: "Dịch vụ tài khoản chưa được cấu hình trên máy chủ."
+        };
+        return messages[error.code] || error.message;
+    }
+
     const messages = {
-        "auth/email-already-in-use": "Email này đã được sử dụng. Hãy đăng nhập hoặc dùng email khác.",
-        "auth/invalid-email": "Địa chỉ email chưa hợp lệ.",
-        "auth/weak-password": "Mật khẩu quá yếu. Hãy dùng ít nhất 6 ký tự.",
+        "auth/email-already-exists": "Gmail này đã được đăng ký. Hãy đăng nhập hoặc dùng Gmail khác.",
+        "auth/invalid-email": "Địa chỉ Gmail chưa hợp lệ.",
+        "auth/weak-password": "Mật khẩu chưa đáp ứng chính sách bảo mật.",
         "auth/network-request-failed": "Không thể kết nối mạng. Hãy thử lại.",
         "auth/popup-closed-by-user": "Bạn đã đóng cửa sổ đăng nhập Google.",
         "auth/popup-blocked": "Trình duyệt đã chặn cửa sổ đăng nhập. Hãy cho phép popup rồi thử lại.",
         "auth/unauthorized-domain": "Tên miền hiện tại chưa được cấp quyền trong Firebase Authentication.",
-        "permission-denied": "Không thể lưu hồ sơ tài khoản. Vui lòng kiểm tra Firestore Rules."
+        "auth/account-exists-with-different-credential": "Gmail này đã có tài khoản. Hãy đăng nhập bằng phương thức đã dùng trước đó rồi liên kết Google trong phần tài khoản."
     };
     return messages[error.code] || "Không thể tạo tài khoản. Vui lòng thử lại.";
+}
+
+function verificationUrl(source = "register") {
+    const query = new URLSearchParams({ source });
+    if (safeDestination) query.set("next", safeDestination);
+    return `./verify-email.html?${query.toString()}`;
+}
+
+function passwordMatches() {
+    const password = document.getElementById("password");
+    const confirmation = document.getElementById("confirmPassword");
+    if (password.value === confirmation.value) return true;
+    confirmation.setCustomValidity("Mật khẩu xác nhận không khớp.");
+    confirmation.reportValidity();
+    confirmation.setCustomValidity("");
+    return false;
 }
 
 setPasswordToggles();
 
 form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity() || !passwordMatches()) return;
 
-    const fullname = document.getElementById("fullname").value.trim();
     const email = document.getElementById("email").value.trim();
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-
-    if (password !== confirmPassword) {
-        document.getElementById("confirmPassword").setCustomValidity("Mật khẩu xác nhận không khớp.");
-        document.getElementById("confirmPassword").reportValidity();
-        document.getElementById("confirmPassword").setCustomValidity("");
+    if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+        document.getElementById("email").setCustomValidity("Vui lòng dùng một địa chỉ Gmail.");
+        document.getElementById("email").reportValidity();
+        document.getElementById("email").setCustomValidity("");
         return;
     }
 
@@ -89,23 +109,21 @@ form.addEventListener("submit", async event => {
     message.textContent = "";
 
     try {
-        const credential = await createUserWithEmailAndPassword(auth, email, password);
-        await updateProfile(credential.user, { displayName: fullname });
-        await ensureUserProfile(credential.user, { fullname, username });
-        let verificationFailed = false;
-        try {
-            await sendEmailVerification(credential.user);
-        } catch (error) {
-            console.error("Could not send the verification email:", error);
-            verificationFailed = true;
-        }
-        setMessage("Tạo tài khoản thành công. Đang mở trang hoàn thiện hồ sơ…", "success");
-        window.setTimeout(() => {
-            window.location.assign(accountSetupUrl(verificationFailed));
-        }, 500);
+        await authRequest("/register", {
+            method: "POST",
+            body: {
+                fullname: document.getElementById("fullname").value.trim(),
+                email,
+                password: document.getElementById("password").value,
+                confirmPassword: document.getElementById("confirmPassword").value,
+                termsAccepted: document.getElementById("terms").checked
+            }
+        });
+        setMessage("Đã tạo tài khoản. Hãy nhập mã gửi đến Gmail để xác thực.", "success");
+        window.location.assign(verificationUrl());
     } catch (error) {
         console.error("Email registration failed:", error);
-        setMessage(errorMessage(error));
+        setMessage(registerErrorMessage(error));
     } finally {
         submitButton.disabled = false;
         submitButton.classList.remove("is-loading");
@@ -120,24 +138,31 @@ googleButton.addEventListener("click", async () => {
 
     try {
         const result = await signInWithPopup(auth, new GoogleAuthProvider());
+        try {
+            await createServerSession(result.user);
+        } catch (error) {
+            if (error instanceof AuthApiError && ["email_required", "gmail_required"].includes(error.code)) {
+                window.location.assign(verificationUrl("google"));
+                return;
+            }
+            throw error;
+        }
+
         const profile = await ensureUserProfile(result.user);
-        const destinations = {
-            order: "./order.html",
-            google: "./Google.html"
-        };
-        if (
-            destinations[requestedDestination]
-            && isAccountVerified(result.user)
-            && isProfileComplete(profile)
-        ) {
-            window.location.assign(destinations[requestedDestination]);
+        if (safeDestination && isProfileComplete(profile)) {
+            const destinations = {
+                order: "./order.html",
+                google: "./Google.html",
+                admin: "./admin.html"
+            };
+            window.location.assign(destinations[safeDestination]);
             return;
         }
-        setMessage("Đang mở trang hoàn thiện hồ sơ…", "success");
-        window.location.assign(accountSetupUrl());
+
+        window.location.assign("./account.html");
     } catch (error) {
         console.error("Google registration failed:", error);
-        setMessage(errorMessage(error));
+        setMessage(registerErrorMessage(error));
     } finally {
         googleButton.disabled = false;
         googleButton.querySelector("span").textContent = "Tiếp tục với Google";

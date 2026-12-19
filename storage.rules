@@ -4,7 +4,11 @@ service firebase.storage {
   match /b/{bucket}/o {
     function isAdmin() {
       return request.auth != null
-        && request.auth.uid == 'vLIrgia6byZTP7qB34A5ZaLXoCn2';
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.uid == 'vLIrgia6byZTP7qB34A5ZaLXoCn2'
+          || request.auth.token.admin == true
+        );
     }
 
     match /product-images/{userId}/{fileName} {

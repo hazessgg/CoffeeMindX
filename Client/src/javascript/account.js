@@ -5,8 +5,6 @@ import {
     onAuthStateChanged,
     reauthenticateWithCredential,
     reload,
-    sendEmailVerification,
-    signOut,
     updatePassword,
     updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -16,6 +14,7 @@ import {
     updateDoc
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { ensureUserProfile, isAccountVerified, isProfileComplete } from "./auth-profile.js";
+import { signOutEverywhere } from "./auth-api.js";
 import { initializeSite } from "./site.js";
 
 initializeSite();
@@ -74,6 +73,25 @@ function renderAvatar(user) {
     avatar.appendChild(fallback);
 }
 
+function renderAccountMetadata(user) {
+    const status = document.getElementById("accountVerificationStatus");
+    status.textContent = user.emailVerified ? "Gmail đã xác thực" : "Gmail chưa xác thực";
+    status.classList.toggle("is-unverified", !user.emailVerified);
+
+    const providers = new Set(user.providerData.map(provider => {
+        if (provider.providerId === "password") return "Gmail và mật khẩu";
+        if (provider.providerId === "google.com") return "Google";
+        return "Tài khoản liên kết";
+    }));
+    document.getElementById("accountLoginMethod").textContent =
+        [...providers].join(", ") || "Không xác định";
+
+    const creationTime = user.metadata.creationTime;
+    document.getElementById("accountCreatedAt").textContent = creationTime
+        ? new Intl.DateTimeFormat("vi-VN", { dateStyle: "long" }).format(new Date(creationTime))
+        : "Không có thông tin";
+}
+
 function hasPasswordProvider(user) {
     return user.providerData.some(provider => provider.providerId === "password");
 }
@@ -109,11 +127,15 @@ function nextDestination() {
     const destination = new URLSearchParams(location.search).get("next");
     if (destination === "order") return "./order.html";
     if (destination === "google") return "./Google.html";
+    if (destination === "admin") return "./admin.html";
+    if (destination === "balance") return "./balance.html";
     return "./index.html";
 }
 
 function hasPendingDestination() {
-    return ["order", "google"].includes(new URLSearchParams(location.search).get("next"));
+    return ["order", "google", "admin", "balance"].includes(
+        new URLSearchParams(location.search).get("next")
+    );
 }
 
 function continueAfterAccountSetup() {
@@ -129,6 +151,7 @@ async function loadAccount(user) {
     name.textContent = displayName;
     email.textContent = user.email || "";
     renderAvatar(user);
+    renderAccountMetadata(user);
 
     document.getElementById("profileFullname").value = profile.fullname || user.displayName || "";
     document.getElementById("profilePhone").value = profile.phone || "";
@@ -153,7 +176,7 @@ function authErrorMessage(error) {
         "auth/invalid-email": "Địa chỉ email chưa hợp lệ.",
         "auth/invalid-credential": "Mật khẩu hiện tại không chính xác.",
         "auth/wrong-password": "Mật khẩu hiện tại không chính xác.",
-        "auth/weak-password": "Mật khẩu mới cần có ít nhất 6 ký tự.",
+        "auth/weak-password": "Mật khẩu mới cần có ít nhất 8 ký tự.",
         "auth/requires-recent-login": "Phiên đăng nhập đã cũ. Hãy đăng xuất, đăng nhập lại rồi thử lại.",
         "auth/email-already-in-use": "Email này đã được dùng cho một tài khoản khác.",
         "auth/credential-already-in-use": "Email này đã liên kết với một tài khoản khác.",
@@ -229,12 +252,10 @@ sendVerificationButton.addEventListener("click", async () => {
     sendVerificationButton.disabled = true;
     showMessage("");
     try {
-        await sendEmailVerification(signedInUser);
-        showMessage("Đã gửi email xác minh. Hãy kiểm tra hộp thư đến và thư rác.", "success");
+        window.location.assign("./verify-email.html?source=change");
     } catch (error) {
-        console.error("Could not send the verification email:", error);
-        showMessage(authErrorMessage(error), "error");
-    } finally {
+        console.error("Could not open Gmail verification:", error);
+        showMessage("Không thể mở trang xác thực. Vui lòng thử lại.", "error");
         sendVerificationButton.disabled = false;
     }
 });
@@ -248,7 +269,7 @@ checkVerificationButton.addEventListener("click", async () => {
         signedInUser = auth.currentUser;
         await signedInUser.getIdToken(true);
         if (!isAccountVerified(signedInUser)) {
-            showMessage("Email chưa được xác minh. Hãy mở liên kết trong email rồi thử lại.", "error");
+            showMessage("Gmail chưa được xác minh. Hãy nhập mã gửi trong email.", "error");
             return;
         }
 
@@ -315,7 +336,7 @@ logoutButton.addEventListener("click", async () => {
     logoutButton.disabled = true;
     showMessage("");
     try {
-        await signOut(auth);
+        await signOutEverywhere(auth);
     } catch (error) {
         console.error("Logout failed:", error);
         showMessage("Không thể đăng xuất. Vui lòng thử lại.", "error");

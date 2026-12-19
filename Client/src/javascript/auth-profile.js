@@ -7,10 +7,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 export function isAccountVerified(user) {
-    return Boolean(
-        user?.emailVerified
-        || user?.providerData?.some(provider => provider.providerId === "google.com")
-    );
+    return Boolean(user?.emailVerified);
 }
 
 export async function ensureUserProfile(user, profile = {}) {

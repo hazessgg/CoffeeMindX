@@ -185,7 +185,7 @@ onAuthStateChanged(auth, async user => {
             const token = await user.getIdTokenResult(true);
             const profile = await getUserProfile(user);
             const hasVerifiedIdentity = user.emailVerified
-                || token.claims.firebase?.sign_in_provider === "google.com";
+                && token.claims.email_verified === true;
             if (!hasVerifiedIdentity || !isProfileComplete(profile)) {
                 document.getElementById("checkoutAccountMessage").textContent = !hasVerifiedIdentity
                     ? "Xác minh email hoặc đăng nhập bằng Google và hoàn thiện hồ sơ trước khi đặt hàng."
